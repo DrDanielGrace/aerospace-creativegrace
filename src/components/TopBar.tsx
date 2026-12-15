@@ -20,6 +20,10 @@ const UNIVERSE = [
   { label: "Hackathon", host: "hackathon", url: "https://hackathon.creativegrace.tech" },
   { label: "Testnet", host: "testnet", url: "https://testnet.creativegrace.tech" },
   { label: "PoA Chain", host: "poa", url: "https://poa.creativegrace.tech" },
+  { label: "RunwayGuard-RT", host: "runwayguard", url: "https://hackathon.creativegrace.tech/runwayguard/" },
+  { label: "HoldShort-SOL", host: "holdshort-sol", url: "https://hackathon.creativegrace.tech/holdshort-sol/" },
+  { label: "Hold Short", host: "hs", url: "https://hs.creativegrace.tech/" },
+  { label: "SkyBurn", host: "skyburn", url: "https://hackathon.creativegrace.tech/openui/skyburn/" },
 ];
 
 export default function TopBar({

@@ -1006,3 +1006,73 @@ table.fleet tbody tr:last-child td { border-bottom: 0; }
 .hub-coords { font-size: 9px; color: var(--text-muted); text-align: right; }
 .hub-footer { margin-top: 10px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; color: var(--text-muted); }
 .hub-footer b { color: var(--gold); font-weight: 600; }
+
+/* -------- v4.1 fleet: featured panel + live links -------- */
+.status-tag.proof {
+  color: var(--text-muted);
+  border-color: var(--border);
+  background: transparent;
+}
+.link-live { color: var(--ok) !important; }
+.mono-sub .link-live:hover, .case-links .link-live:hover { color: var(--ok) !important; text-decoration: underline; }
+.case-panel .case-intro { min-width: 0; }
+@media (min-width: 900px) {
+  .case-panel.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .case-panel.featured .terminal { margin-top: 0; max-height: 260px; }
+  .case-panel.featured h3 { font-size: 20px; }
+}
+
+/* -------- live aerospace systems strip -------- */
+.live-strip { margin-top: 16px; }
+.live-strip-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 12px;
+}
+.live-strip-title {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.live-strip-title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: livePulse 2.2s ease-in-out infinite; }
+.live-strip-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+@media (max-width: 1100px) { .live-strip-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .live-strip-grid { grid-template-columns: 1fr; } }
+.ls-card {
+  position: relative;
+  display: block;
+  background: linear-gradient(180deg, var(--surface), var(--surface-subtle));
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+}
+.ls-card:hover {
+  border-color: rgba(63, 185, 107, 0.45);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated), 0 0 34px rgba(63, 185, 107, 0.1);
+}
+.ls-live {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em;
+  color: var(--ok);
+  margin-bottom: 8px;
+}
+.ls-live .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 7px var(--ok); animation: livePulse 2.2s ease-in-out infinite; }
+.ls-platform {
+  position: absolute; top: 16px; right: 16px;
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.ls-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+.ls-desc { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+.ls-cta { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 10px; }
+.ls-card:hover .ls-cta { color: var(--ok); }

@@ -11,6 +11,29 @@ const HUB_MATRIX = [
   { id: "ABV", name: "Abuja Nnamdi Azikiwe", icao: "DNAA", tz: "Africa/Lagos", lat: "9.01°N", lon: "7.26°E" },
 ];
 
+const LIVE_SYSTEMS = [
+  {
+    title: "RunwayGuard-RT", platform: "QNX 8.0",
+    desc: "Microkernel runway-incursion arbiter — 7/7 attacks defeated on real QEMU hardware.",
+    url: "https://hackathon.creativegrace.tech/runwayguard/",
+  },
+  {
+    title: "HoldShort-SOL", platform: "Solana",
+    desc: "6-rule pre-trade safety arbiter for aerospace tokenized stocks — SHA-256 black box.",
+    url: "https://hackathon.creativegrace.tech/holdshort-sol/",
+  },
+  {
+    title: "Hold Short", platform: "Aerospace Ops",
+    desc: "Live operations & prediction-market intelligence desk — launches, delays, airport ops.",
+    url: "https://hs.creativegrace.tech/",
+  },
+  {
+    title: "SkyBurn", platform: "Avionics Cockpit",
+    desc: "Live SGP4 orbital tracking + ADS-B surveillance cockpit streaming over SSE.",
+    url: "https://hackathon.creativegrace.tech/openui/skyburn/",
+  },
+];
+
 const fmtTime = (iso: string, tz = "UTC") =>
   new Date(iso).toLocaleTimeString("en-GB", { hour12: false, hour: "2-digit", minute: "2-digit", timeZone: tz });
 const fmtDay = (iso: string, tz = "UTC") =>
@@ -217,6 +240,25 @@ export default function OverviewView({
         </div>
       </div>
 
+      {/* live aerospace systems strip */}
+      <div className="live-strip">
+        <div className="live-strip-head">
+          <div className="live-strip-title"><span className="dot" /> LIVE AEROSPACE SYSTEMS · IN PRODUCTION</div>
+          <button className="btn-ghost" style={{ padding: "7px 13px", fontSize: 12 }} onClick={() => onView("fleet")}>View All 7 Systems →</button>
+        </div>
+        <div className="live-strip-grid">
+          {LIVE_SYSTEMS.map((s) => (
+            <a key={s.title} className="ls-card" href={s.url} target="_blank" rel="noopener noreferrer">
+              <span className="ls-platform">{s.platform}</span>
+              <span className="ls-live"><span className="dot" />LIVE</span>
+              <div className="ls-title">{s.title}</div>
+              <div className="ls-desc">{s.desc}</div>
+              <div className="ls-cta">LAUNCH ↗</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
       {/* quick access strip */}
       <div className="quick-strip">
         <button className="quick-card" onClick={() => onView("deck")}>
@@ -226,7 +268,7 @@ export default function OverviewView({
         </button>
         <button className="quick-card" onClick={() => onView("fleet")}>
           <div className="qc-kicker">Fleet</div>
-          <div className="qc-title">Six shipped aerospace systems</div>
+          <div className="qc-title">7 shipped systems · 4 live</div>
           <div className="qc-cta">Explore builds →</div>
         </button>
         <a className="quick-card" href="https://medium.com/@danielgrace" target="_blank" rel="noopener noreferrer">

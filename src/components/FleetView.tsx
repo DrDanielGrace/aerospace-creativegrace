@@ -6,7 +6,7 @@ export default function FleetView() {
       <div className="dash-head">
         <div>
           <h1 className="dash-title">Fleet</h1>
-          <p className="dash-sub">Six shipped aerospace systems — all proven in public.</p>
+          <p className="dash-sub">Seven shipped aerospace systems — four live in production.</p>
         </div>
       </div>
       <FleetManifest />
