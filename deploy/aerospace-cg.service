@@ -1,0 +1,25 @@
+[Unit]
+Description=Aerospace Mission Control — aerospace.creativegrace.tech
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aerospace
+Group=aerospace
+WorkingDirectory=/opt/aerospace-creativegrace
+ExecStart=/usr/bin/node /opt/aerospace-creativegrace/dist/server/index.js
+Environment=PORT=3855
+Environment=HOST=127.0.0.1
+Environment=NODE_ENV=production
+MemoryMax=160M
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/aerospace-creativegrace
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,130 @@
+/* ============================================================
+   Creative Grace Ecosystem Design Tokens v1.0
+   Single source of truth for all *.creativegrace.tech surfaces.
+   ============================================================ */
+:root {
+  /* Brand Core */
+  --cg-cobalt-400: #4168D6;
+  --cg-cobalt-500: #3557B7;
+  --cg-cobalt-600: #29469B;
+  --cg-cobalt-700: #223B89;
+  --cg-cobalt-glow: #93ADFF;
+
+  --cg-gold-300: #FFD466;
+  --cg-gold-500: #E59822;
+  --cg-gold-700: #B5680C;
+
+  --cg-emerald-400: #3FB96B;
+  --cg-emerald-700: #17794A;
+
+  --cg-grad-cobalt: linear-gradient(135deg, #4168D6 0%, #3557B7 52%, #223B89 100%);
+  --cg-grad-gold: linear-gradient(90deg, #FFD466 0%, #E59822 100%);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Concentric Radii (outer = inner + gap) */
+  --r-shell: 20px;
+  --r-card: 12px;
+  --r-inner: 8px;
+  --radius-xs: 6px;
+  --radius-sm: var(--r-inner);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-shell);
+  --radius-pill: 999px;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* Layout */
+  --container-max: 1380px;
+  --container-pad: 24px;
+
+  /* Motion Curves */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-page: 320ms;
+  --dur-ink: 800ms;
+}
+
+/* Default Dark Mode: "Midnight Flight Deck" */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151D;
+  --bg-deep: #090B10;
+  --surface: #1A202B;
+  --surface-subtle: #202736;
+  --surface-hover: #283145;
+  --border: #2F3A4F;
+  --border-strong: #475570;
+
+  --text: #F4F1EB;
+  --text-secondary: #CFD7E7;
+  --text-muted: #9BA7BE;
+
+  --accent: #93ADFF;
+  --accent-solid: #3557B7;
+  --accent-solid-hover: #4168D6;
+  --accent-soft: rgba(147, 173, 255, 0.13);
+  --accent-border: rgba(147, 173, 255, 0.38);
+
+  --gold: #FFD466;
+  --gold-soft: rgba(255, 212, 102, 0.13);
+  --gold-border: rgba(255, 212, 102, 0.38);
+
+  --ok: var(--cg-emerald-400); --ok-soft: rgba(63, 185, 107, 0.14);
+  --warn: #FFD092;     --warn-soft: rgba(255, 208, 146, 0.14);
+  --danger: #F0958A;   --danger-soft: rgba(240, 149, 138, 0.14);
+
+  /* Luxury hairline + top-edge sheen */
+  --hairline: 1px solid var(--border);
+  --sheen-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 1px 2px rgba(4, 6, 12, 0.35), var(--sheen-top);
+  --shadow-elevated: 0 18px 44px rgba(4, 6, 12, 0.48), var(--sheen-top);
+}
+
+/* Light Mode: "Warm Archival Paper" */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EDE9DF;
+  --bg-deep: #E2DDD0;
+  --surface: #F5F2EA;
+  --surface-subtle: #E7E2D6;
+  --surface-hover: #DDD7C8;
+  --border: #CBC4B3;
+  --border-strong: #B3AB97;
+
+  --text: #14171F;
+  --text-secondary: #434B5E;
+  --text-muted: #555F71;
+
+  --accent: #3557B7;
+  --accent-solid: #3557B7;
+  --accent-solid-hover: #29469B;
+  --accent-soft: rgba(53, 87, 183, 0.10);
+  --accent-border: rgba(53, 87, 183, 0.34);
+
+  --gold: #B5680C;
+  --gold-soft: rgba(229, 152, 34, 0.15);
+  --gold-border: rgba(229, 152, 34, 0.45);
+
+  --ok: var(--cg-emerald-700); --ok-soft: #E6F5EC;
+  --warn: #92400E;     --warn-soft: #FEF3C7;
+  --danger: #B42318;   --danger-soft: #FDECEA;
+
+  /* Luxury hairline + top-edge sheen */
+  --hairline: 1px solid var(--border);
+  --sheen-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card: 0 1px 3px rgba(20, 23, 31, 0.06), var(--sheen-top);
+  --shadow-elevated: 0 16px 36px rgba(20, 23, 31, 0.12), var(--sheen-top);
+}
+
+/* Tabular numerals for metrics, telemetry, counters */
+.num, [data-tabular] { font-variant-numeric: tabular-nums; }

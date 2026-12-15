@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aerospace — Creative Grace · Mission Control</title>
+    <meta name="description" content="Global aerospace command dashboard. Live airspace radar, SGP4 orbital mechanics, and dispatch engineering by Creative Grace." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var m = document.cookie.match(/(?:^|;\s*)cg-theme=(dark|light)/);
+          var t = m ? m[1] : null;
+          if (!t) t = localStorage.getItem("cg-theme");
+          if (t !== "dark" && t !== "light") {
+            t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          document.documentElement.dataset.theme = t;
+          if (/^(.+\.)?creativegrace\.tech$/.test(location.hostname) || location.hostname.endsWith(".creativegrace.tech")) {
+            document.cookie = "cg-theme=" + t + "; Domain=.creativegrace.tech; Path=/; Max-Age=31536000; Secure; SameSite=Lax";
+          }
+          localStorage.setItem("cg-theme", t);
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
