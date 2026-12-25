@@ -1,5 +1,7 @@
 # Aerospace Command — aerospace.creativegrace.tech
 
+![OSS Club · Winter ’27](./oss-club-light.svg)
+
 Live site: <https://aerospace.creativegrace.tech>
 
 Aerospace Mission Control & Engineering Console. Live ADS-B radar, SGP4
